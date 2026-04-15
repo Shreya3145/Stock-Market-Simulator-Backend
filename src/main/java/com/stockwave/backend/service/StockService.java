@@ -3,6 +3,7 @@ import com.stockwave.backend.models.*;
 import com.stockwave.backend.repositories.*;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -55,9 +56,10 @@ public class StockService {
         transaction.setUser(user);
         transaction.setTotalAmount(purchase);
         transaction.setTotalShares(shares);
+        transaction.setPriceDuringPurchase(stock.getPrice());
         transactionRepository.save(transaction);
 
-        return "Stock" + symbol + " purchased successfully";
+        return "Stock " + symbol + " purchased successfully";
     }
 
     public String sellStock(String email, String symbol, int shares){
@@ -95,9 +97,13 @@ public class StockService {
         transaction.setUser(user);
         transaction.setTotalAmount(sales);
         transaction.setTotalShares(shares);
+        transaction.setPriceDuringPurchase(stock.getPrice());
         transactionRepository.save(transaction);
 
-        return "Stock" + symbol + " sold successfully";
+        return "Stock " + symbol + " sold successfully";
     }
 
+    public List<Stock> getAllStocks() {
+        return stockRepository.findAll();
+    }
 }
