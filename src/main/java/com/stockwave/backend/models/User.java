@@ -1,5 +1,6 @@
 package com.stockwave.backend.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -18,7 +19,9 @@ public class User {
     @Column(nullable = false, unique = true)
     private String email;
 
+
     @Column(nullable = false)
+    @JsonIgnore
     private String password;
 
     @Column(nullable = false)

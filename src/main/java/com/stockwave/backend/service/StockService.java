@@ -106,4 +106,17 @@ public class StockService {
     public List<Stock> getAllStocks() {
         return stockRepository.findAll();
     }
+
+    public List<Portfolio> returnPortfolioByEmail(String email){
+        User user = userRepository.findUserByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User Not Found!"));
+
+        return portfolioRepository.findByUser(user);
+    }
+
+    public List<Transaction> returnTransactionHistory(String email){
+        User user = userRepository.findUserByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User Not Found!"));
+        return transactionRepository.findTransactionsByUser(user);
+    }
 }

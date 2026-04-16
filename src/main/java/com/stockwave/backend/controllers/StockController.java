@@ -2,9 +2,12 @@ package com.stockwave.backend.controllers;
 
 import com.stockwave.backend.dto.BuyRequest;
 import com.stockwave.backend.dto.SellRequest;
+import com.stockwave.backend.models.Portfolio;
 import com.stockwave.backend.models.Stock;
+import com.stockwave.backend.models.Transaction;
 import com.stockwave.backend.service.StockService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,6 +23,18 @@ public class StockController {
     @GetMapping()
     public ResponseEntity<List<Stock>> stocks() {
         return ResponseEntity.ok(stockService.getAllStocks());
+    }
+
+    @GetMapping("/transaction")
+    public ResponseEntity<List<Transaction>> transaction(Authentication authentication) {
+        String email = authentication.getName();
+        return ResponseEntity.ok(stockService.returnTransactionHistory(email));
+    }
+
+    @GetMapping("/portfolio")
+    public ResponseEntity<List<Portfolio>> portfolio(Authentication authentication) {
+        String email = authentication.getName();
+        return ResponseEntity.ok(stockService.returnPortfolioByEmail(email));
     }
 
     @PostMapping("/buy")

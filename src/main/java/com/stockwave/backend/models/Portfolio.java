@@ -21,8 +21,4 @@ public class Portfolio {
 
     @Column
     private int sharesOwned;
-
-
-
-
 }
